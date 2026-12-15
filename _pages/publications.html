@@ -15,7 +15,8 @@ author_profile: true
 {% if site.publication_category %}
   {% for category in site.publication_category  %}
     {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
+    {% assign pubs = site.publications | sort: "order", "last" %}
+    {% for post in pubs %}
       {% if post.category != category[0] %}
         {% continue %}
       {% endif %}
