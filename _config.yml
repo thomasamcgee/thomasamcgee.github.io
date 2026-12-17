@@ -25,9 +25,9 @@ author:
   # Biographic information
   avatar           : "profile.png"
   name             : "Thomas McGee"  
-  bio              : "5th-Year PhD Candidate in Cognitive Neuroscience at UCLA"
+  bio              : "5th-Year PhD Candidate in Cognitive Neuroscience"
   location         : "Los Angeles, California"
-  employer         : "University of California, Los Angeles"
+  employer         : '<span style="display:inline-block">University of California,<br>Los Angeles</span>'"
   uri              : # URL
   email            : "thomasmcgee@g.ucla.edu" 
 
@@ -36,7 +36,7 @@ author:
 
 
   # Repositories and software development
-  github           : "https://github.com/thomasamcgee"  
+  github           : "thomasamcgee"  
 
 
 # Site Settings
