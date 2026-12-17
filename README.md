@@ -1,1 +1,1 @@
-# Thomas McGee's Personal Research Website
+Thomas McGee's Personal Research Website
