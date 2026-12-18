@@ -36,3 +36,55 @@
     "layout/archive",
     "layout/sidebar"
 ;
+/* Homepage banner: photo across the top, menu bar laid over it */
+
+/* Start the photo at the very top of the window, behind the menu bar */
+body:has(.page__hero) {
+  padding-top: 0 !important;
+}
+
+/* Wide screens: the sidebar starts below the photo, then sticks under the menu bar */
+@media screen and (min-width: $sidebar-screen-min-width) {
+  body:has(.page__hero) .sidebar {
+    position: sticky;
+    top: $masthead-height;
+    bottom: auto;
+    max-height: calc(100vh - #{$masthead-height});
+    padding-top: 0 !important;
+    width: 15.2542372881vw; /* same width as on your other pages */
+    margin-right: calc(16.9491525424% - 15.2542372881vw);
+  }
+}
+
+.page__hero-image {
+  display: block;
+  height: clamp(240px, 36vw, 520px); /* banner height: grows with the window, within limits */
+  object-fit: cover;                 /* crop instead of squashing */
+  object-position: center 60%;       /* keep the mountains in view when cropped */
+}
+
+.masthead {
+  transition: background 0.25s ease;
+}
+
+/* Menu bar while it sits over the photo */
+body:has(.page__hero):not(.hero-scrolled) {
+  .masthead {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0)); /* soft dark fade */
+    &::after { display: none; } /* hide the thin line under the menu bar */
+  }
+
+  .greedy-nav,
+  .greedy-nav > .greedy-nav__toggle,
+  .visible-links .masthead__menu-item {
+    background: transparent;
+  }
+
+  .visible-links,
+  .greedy-nav__toggle {
+    --global-masthead-link-color: #fff;
+    --global-masthead-link-color-hover: #fff;
+    --global-text-color: #fff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  }
+}
