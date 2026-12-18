@@ -3,4 +3,20 @@
 <!-- Support for MathJax -->
 <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js"></script>
 
+<!-- Homepage banner: give the menu bar its normal background once you scroll past the photo -->
+<script>
+  (function () {
+    var hero = document.querySelector('.page__hero');
+    var masthead = document.querySelector('.masthead');
+    if (!hero || !masthead) return;
+    function update() {
+      var pastPhoto = hero.getBoundingClientRect().bottom <= masthead.offsetHeight;
+      document.body.classList.toggle('hero-scrolled', pastPhoto);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+
 <!-- end custom footer snippets -->
